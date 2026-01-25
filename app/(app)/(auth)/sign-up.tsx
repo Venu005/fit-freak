@@ -90,7 +90,7 @@ export default function SignUpScreen() {
 
   if (pendingVerification) {
     return (
-      <SafeAreaView className="flex-1 bg-slate-900">
+      <SafeAreaView className="flex-1 bg-white">
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : "height"}
           className="flex-1"
@@ -102,16 +102,16 @@ export default function SignUpScreen() {
           >
             <View className="flex-1 justify-center px-6 py-12">
               {/* Header */}
-              <View className="mb-10">
-                <View className="w-16 h-16 bg-emerald-600 rounded-2xl items-center justify-center mb-6">
+              <View className="mb-10 items-center">
+                <View className="w-16 h-16 bg-blue-600 rounded-2xl items-center justify-center mb-6">
                   <Ionicons name="mail-open" size={32} color="white" />
                 </View>
-                <Text className="text-4xl font-bold text-white mb-2">
+                <Text className="text-4xl font-bold text-black mb-2 text-center">
                   Verify your email
                 </Text>
-                <Text className="text-lg text-slate-400">
+                <Text className="text-lg text-gray-600 text-center">
                   We sent a verification code to{"\n"}
-                  <Text className="text-violet-400">{emailAddress}</Text>
+                  <Text className="text-black font-medium">{emailAddress}</Text>
                 </Text>
               </View>
 
@@ -124,18 +124,18 @@ export default function SignUpScreen() {
 
               {/* Verification Code Input */}
               <View className="mb-6">
-                <Text className="text-slate-300 text-sm font-medium mb-2">
+                <Text className="text-black text-sm font-medium mb-2 text-center">
                   Verification Code
                 </Text>
-                <View className="flex-row items-center bg-slate-800 rounded-xl border border-slate-700 px-4">
-                  <Ionicons name="key-outline" size={20} color="#94a3b8" />
+                <View className="flex-row items-center bg-gray-100 rounded-xl border border-gray-300 px-4">
+                  <Ionicons name="key-outline" size={20} color="#6b7280" />
                   <TextInput
                     value={code}
                     placeholder="Enter 6-digit code"
-                    placeholderTextColor="#64748b"
+                    placeholderTextColor="#9ca3af"
                     keyboardType="number-pad"
                     onChangeText={(code) => setCode(code)}
-                    className="flex-1 py-4 px-3 text-white text-base text-center tracking-widest"
+                    className="flex-1 py-4 px-3 text-black text-base text-center tracking-widest"
                     maxLength={6}
                   />
                 </View>
@@ -146,12 +146,10 @@ export default function SignUpScreen() {
                 onPress={onVerifyPress}
                 disabled={isLoading || code.length < 6}
                 className={`py-4 rounded-xl items-center justify-center ${
-                  isLoading || code.length < 6
-                    ? "bg-emerald-600/50"
-                    : "bg-emerald-600"
+                  isLoading || code.length < 6 ? "bg-blue-400" : "bg-blue-600"
                 }`}
                 style={{
-                  shadowColor: "#10b981",
+                  shadowColor: "#2563eb",
                   shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: 0.3,
                   shadowRadius: 8,
@@ -169,7 +167,7 @@ export default function SignUpScreen() {
 
               {/* Resend code hint */}
               <View className="mt-6">
-                <Text className="text-slate-500 text-center text-sm">
+                <Text className="text-gray-500 text-center text-sm">
                   Didn't receive the code? Check your spam folder
                 </Text>
               </View>
@@ -181,7 +179,7 @@ export default function SignUpScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-900">
+    <SafeAreaView className="flex-1 bg-white">
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1"
@@ -193,14 +191,14 @@ export default function SignUpScreen() {
         >
           <View className="flex-1 justify-center px-6 py-12">
             {/* Header */}
-            <View className="mb-10">
-              <View className="w-16 h-16 bg-violet-600 rounded-2xl items-center justify-center mb-6">
+            <View className="mb-10 items-center">
+              <View className="w-16 h-16 bg-blue-600 rounded-2xl items-center justify-center mb-6">
                 <Ionicons name="fitness" size={32} color="white" />
               </View>
-              <Text className="text-4xl font-bold text-white mb-2">
+              <Text className="text-4xl font-bold text-black mb-2 text-center">
                 Create account
               </Text>
-              <Text className="text-lg text-slate-400">
+              <Text className="text-lg text-gray-600 text-center">
                 Start your fitness transformation today
               </Text>
             </View>
@@ -216,41 +214,41 @@ export default function SignUpScreen() {
             <View className="space-y-4">
               {/* Email Input */}
               <View className="mb-4">
-                <Text className="text-slate-300 text-sm font-medium mb-2">
+                <Text className="text-black text-sm font-medium mb-2 ">
                   Email Address
                 </Text>
-                <View className="flex-row items-center bg-slate-800 rounded-xl border border-slate-700 px-4">
-                  <Ionicons name="mail-outline" size={20} color="#94a3b8" />
+                <View className="flex-row items-center bg-gray-100 rounded-xl border border-gray-300 px-4">
+                  <Ionicons name="mail-outline" size={20} color="#6b7280" />
                   <TextInput
                     autoCapitalize="none"
                     keyboardType="email-address"
                     value={emailAddress}
                     placeholder="you@example.com"
-                    placeholderTextColor="#64748b"
+                    placeholderTextColor="#9ca3af"
                     onChangeText={(email) => setEmailAddress(email)}
-                    className="flex-1 py-4 px-3 text-white text-base"
+                    className="flex-1 py-4 px-3 text-black text-base"
                   />
                 </View>
               </View>
 
               {/* Password Input */}
               <View className="mb-6">
-                <Text className="text-slate-300 text-sm font-medium mb-2">
+                <Text className="text-black text-sm font-medium mb-2">
                   Password
                 </Text>
-                <View className="flex-row items-center bg-slate-800 rounded-xl border border-slate-700 px-4">
+                <View className="flex-row items-center bg-gray-100 rounded-xl border border-gray-300 px-4">
                   <Ionicons
                     name="lock-closed-outline"
                     size={20}
-                    color="#94a3b8"
+                    color="#6b7280"
                   />
                   <TextInput
                     value={password}
                     placeholder="Create a strong password"
-                    placeholderTextColor="#64748b"
+                    placeholderTextColor="#9ca3af"
                     secureTextEntry={!showPassword}
                     onChangeText={(pass) => setPassword(pass)}
-                    className="flex-1 py-4 px-3 text-white text-base"
+                    className="flex-1 py-4 px-3 text-black text-base"
                   />
                   <TouchableOpacity
                     onPress={() => setShowPassword(!showPassword)}
@@ -258,11 +256,11 @@ export default function SignUpScreen() {
                     <Ionicons
                       name={showPassword ? "eye-off-outline" : "eye-outline"}
                       size={20}
-                      color="#94a3b8"
+                      color="#6b7280"
                     />
                   </TouchableOpacity>
                 </View>
-                <Text className="text-slate-500 text-xs mt-2">
+                <Text className="text-gray-500 text-xs mt-2 text-center">
                   Password must be at least 8 characters
                 </Text>
               </View>
@@ -273,11 +271,11 @@ export default function SignUpScreen() {
                 disabled={isLoading || !emailAddress || !password}
                 className={`py-4 rounded-xl items-center justify-center ${
                   isLoading || !emailAddress || !password
-                    ? "bg-violet-600/50"
-                    : "bg-violet-600"
+                    ? "bg-blue-400"
+                    : "bg-blue-600"
                 }`}
                 style={{
-                  shadowColor: "#8b5cf6",
+                  shadowColor: "#2563eb",
                   shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: 0.3,
                   shadowRadius: 8,
@@ -296,19 +294,19 @@ export default function SignUpScreen() {
 
             {/* Footer */}
             <View className="flex-row justify-center items-center mt-8">
-              <Text className="text-slate-400">Already have an account? </Text>
+              <Text className="text-gray-600">Already have an account? </Text>
               <Link href="/sign-in" asChild>
                 <TouchableOpacity>
-                  <Text className="text-violet-400 font-semibold">Sign in</Text>
+                  <Text className="text-blue-600 font-semibold">Sign in</Text>
                 </TouchableOpacity>
               </Link>
             </View>
 
             {/* Terms */}
-            <Text className="text-slate-500 text-xs text-center mt-6 px-4">
+            <Text className="text-gray-500 text-xs text-center mt-6 px-4">
               By creating an account, you agree to our{" "}
-              <Text className="text-violet-400">Terms of Service</Text> and{" "}
-              <Text className="text-violet-400">Privacy Policy</Text>
+              <Text className="text-blue-600">Terms of Service</Text> and{" "}
+              <Text className="text-blue-600">Privacy Policy</Text>
             </Text>
           </View>
         </ScrollView>
